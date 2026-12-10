@@ -24,6 +24,30 @@
           "value": "猜想刻画由对角系数条件定义的整数数列的奇偶性。猜想中的奇数项下标是从 $k=2$ 起的梅森数 $2^k-1$ 及其前一整数。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree zero is fixed, the equation begins at n=1, and the parity assertion starts at n=2. The first admissible exponent k=2 gives indices two and three.",
+        "correspondence": {
+          "conclusion": "A qualified series exists. The selected coefficients are integers and each is odd exactly at indices of the form 2^k−2 or 2^k−1 for some integer k>1.",
+          "correspondence": "The Lean predicate repeats the normalization and diagonal equality. The goal states existence and universal classification with an integer cast witness and the full biconditional.",
+          "definitions": "The coefficient a(n) is the ordinary degree-n coefficient of a rational formal series with zero constant term. Division means multiplication by an inverse in that formal-series ring.",
+          "hypotheses": "The equation at all n≥1 and the zero constant coefficient define the qualified series. The universal classification applies to each such series and each n>1.",
+          "reviewer": "site-review-BA0ymQIcYaHSzRTV0cHBWx1sz2-tW-Cp5A9li34CvmQ",
+          "scope": "This is the A375452 conjecture with right side n^n. Existence and integrality formalize the source’s integer-sequence setting. A375449 uses n raised to n+1 and has a separate permanent ID.",
+          "source_statement": "OEIS A375452 gives the diagonal equation in the entry title and EXAMPLE, the starting index in OFFSET, and the entire parity biconditional in the first COMMENTS paragraph."
+        },
+        "dependencies": "The frozen target uses Mathlib’s formal power series and integer Odd. The pinned TrureTuring theorem supplies the separate proof citation.",
+        "domains": "The series is over ℚ, n and k are naturals in Lean, equivalent to the respective bounded integers in the prose, and the coefficient witness is in ℤ.",
+        "evidence": {
+          "audit_sha256": "0e28a1f7151850e3f43b5cea21af62cb8ba3c7e3f140014c62c05d60a1799152",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2c742593ffffbe2c226333b9b25de234ee35b45aeb60e65c928b94772fe2a9d2"
+        },
+        "nonvacuity": "The target requires a normalized solution. In each positive degree the normalized diagonal equation specifies that coefficient with a nonzero multiplier n once lower coefficients are fixed.",
+        "preparer": "site-publication-879a231fad78463bb5dd6c772c67631db395e02f",
+        "reviewer": "site-review-BA0ymQIcYaHSzRTV0cHBWx1sz2-tW-Cp5A9li34CvmQ",
+        "source_sha256": "9d23193419ed0808c361694212279f25c1ce54b6ca6d5c7ffc33ef5a57687cf3",
+        "target_digest": "1720a38aa2a5dd2091346cc613f32407eadcdf9f33ca387c32ea8f01cc9eb7ad"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "879a231fad78463bb5dd6c772c67631db395e02f",
         "sha256": "9d23193419ed0808c361694212279f25c1ce54b6ca6d5c7ffc33ef5a57687cf3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1720a38aa2a5dd2091346cc613f32407eadcdf9f33ca387c32ea8f01cc9eb7ad"
     }
   }
