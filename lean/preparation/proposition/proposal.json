@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)\\in\\mathbb{Q}[[x]]$ be a formal power series with $A(0)=0$, and write $a(n)=[x^n]A(x)$.",
+      "id": "series-and-coefficient",
+      "lean_fragment": "def hannaA375452IsGF (A : PowerSeries ℚ) : Prop :=\n  constantCoeff A = 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its defining equation is\n$$\n[x^n]\\frac{xA'(x)}{1-nA(x)}=n^n\n\\qquad\\text{for every integer }n\\ge 1.\n$$",
+      "id": "diagonal-equation",
+      "lean_fragment": "    ∀ n : ℕ, 1 ≤ n →\n      coeff n (X * derivative (R := ℚ) A * (1 - C (n : ℚ) * A)⁻¹) = (n : ℚ) ^ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The derivative and coefficient extraction are formal. For each $n$, the factor $1-nA(x)$ has constant term one, so division means multiplication by its formal inverse in $\\mathbb{Q}[[x]]$.",
+      "id": "formal-unit-division",
+      "lean_fragment": "(1 - C (n : ℚ) * A)⁻¹",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A series satisfying this equation exists.",
+      "id": "existence",
+      "lean_fragment": "(∃ A, hannaA375452IsGF A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such series and every integer $n>1$, the coefficient $a(n)$ is an integer.",
+      "id": "integral-coefficients",
+      "lean_fragment": "    ∀ A, hannaA375452IsGF A → ∀ n : ℕ, 1 < n → ∃ m : ℤ, coeff n A = m ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficient is odd if and only if\n$$\nn=2^k-2\\quad\\text{or}\\quad n=2^k-1\n\\qquad\\text{for some integer }k>1.\n$$",
+      "id": "parity-classification",
+      "lean_fragment": "    ∀ A, hannaA375452IsGF A → ∀ n : ℕ, 1 < n → ∃ m : ℤ, coeff n A = m ∧\n      (Odd m ↔ ∃ k : ℕ, 1 < k ∧ (n = 2 ^ k - 2 ∨ n = 2 ^ k - 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-879a231fad78463bb5dd6c772c67631db395e02f",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target makes existence of the normalized rational formal series explicit and states integrality and the parity biconditional from degree two onward for every solution.",
+      "credit": "Paul D. Hanna posed the conjecture in the first COMMENTS paragraph of OEIS A375452. The AUTHOR line dates the entry to 9 September 2024. The pinned TrureTuring theorem is the subsequent formal proof.",
+      "motivation": "A formal derivative and an index-dependent denominator specify a sequence through the diagonal coefficients. Hanna’s conjecture characterizes the odd indices after one as the Mersenne numbers and their immediate predecessors.",
+      "statement": "Let $A(x)\\in\\mathbb{Q}[[x]]$ be a formal power series with $A(0)=0$, and write $a(n)=[x^n]A(x)$. Its defining equation is\n$$\n[x^n]\\frac{xA'(x)}{1-nA(x)}=n^n\n\\qquad\\text{for every integer }n\\ge 1.\n$$\nProve or disprove the following conjecture. A series satisfying this equation exists. For every such series and every integer $n>1$, the coefficient $a(n)$ is an integer. The coefficient is odd if and only if\n$$\nn=2^k-2\\quad\\text{or}\\quad n=2^k-1\n\\qquad\\text{for some integer }k>1.\n$$",
+      "title": "Hanna’s diagonal derivative parity conjecture (OEIS A375452)"
+    },
+    "zh": {
+      "contribution": "Lean 目标明确要求存在归一化的有理形式幂级数，并对每个这样的解断言从第二项开始的系数整性及奇偶性的充要条件。",
+      "credit": "原猜想见 Paul D. Hanna 的 OEIS A375452 条目 COMMENTS 栏首段。AUTHOR 栏所载条目日期为 2024 年 9 月 9 日。后续形式化证明引用 TrureTuring 固定版本的定理。",
+      "motivation": "形式导数与随下标变化的分母给出对角系数方程。Hanna 的猜想把大于一的奇数项下标精确刻画为梅森数及其前一整数。",
+      "statement": "设 $A(x)\\in\\mathbb{Q}[[x]]$ 是满足 $A(0)=0$ 的形式幂级数，记 $a(n)=[x^n]A(x)$。它的定义方程为\n$$\n[x^n]\\frac{xA'(x)}{1-nA(x)}=n^n\n\\qquad\\text{对每个整数 }n\\ge 1.\n$$\n证明或否证如下命题。满足此方程的级数存在，且对每个这样的级数及每个整数 $n>1$，系数 $a(n)$ 是整数，并且 $a(n)$ 为奇数当且仅当存在整数 $k>1$ 使得\n$$\nn=2^k-2\\quad\\text{或}\\quad n=2^k-1.\n$$",
+      "title": "Hanna 的对角导数奇偶性猜想（OEIS A375452）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-103410-A907-HannaA375452DiagonalDerivativeParity",
+  "review_scope": {
+    "boundary_cases": "Degree zero is fixed, the equation begins at n=1, and the parity assertion starts at n=2. The first admissible exponent k=2 gives indices two and three.",
+    "correspondence": {
+      "conclusion": "A qualified series exists. The selected coefficients are integers and each is odd exactly at indices of the form 2^k−2 or 2^k−1 for some integer k>1.",
+      "correspondence": "The Lean predicate repeats the normalization and diagonal equality. The goal states existence and universal classification with an integer cast witness and the full biconditional.",
+      "definitions": "The coefficient a(n) is the ordinary degree-n coefficient of a rational formal series with zero constant term. Division means multiplication by an inverse in that formal-series ring.",
+      "hypotheses": "The equation at all n≥1 and the zero constant coefficient define the qualified series. The universal classification applies to each such series and each n>1.",
+      "reviewer": "site-review-BA0ymQIcYaHSzRTV0cHBWx1sz2-tW-Cp5A9li34CvmQ",
+      "scope": "This is the A375452 conjecture with right side n^n. Existence and integrality formalize the source’s integer-sequence setting. A375449 uses n raised to n+1 and has a separate permanent ID.",
+      "source_statement": "OEIS A375452 gives the diagonal equation in the entry title and EXAMPLE, the starting index in OFFSET, and the entire parity biconditional in the first COMMENTS paragraph."
+    },
+    "dependencies": "The frozen target uses Mathlib’s formal power series and integer Odd. The pinned TrureTuring theorem supplies the separate proof citation.",
+    "domains": "The series is over ℚ, n and k are naturals in Lean, equivalent to the respective bounded integers in the prose, and the coefficient witness is in ℤ.",
+    "nonvacuity": "The target requires a normalized solution. In each positive degree the normalized diagonal equation specifies that coefficient with a nonzero multiplier n once lower coefficients are fixed.",
+    "preparer": "site-publication-879a231fad78463bb5dd6c772c67631db395e02f",
+    "reviewer": "site-review-BA0ymQIcYaHSzRTV0cHBWx1sz2-tW-Cp5A9li34CvmQ",
+    "source_sha256": "9d23193419ed0808c361694212279f25c1ce54b6ca6d5c7ffc33ef5a57687cf3",
+    "target_digest": "1720a38aa2a5dd2091346cc613f32407eadcdf9f33ca387c32ea8f01cc9eb7ad"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A375452, first COMMENTS paragraph, beginning “Conjecture: for n > 1”. The entry title states the generating equation, and OFFSET and EXAMPLE specify its normalization.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna stated the generating equation and parity conjecture in OEIS A375452. The pinned TrureTuring theorem proves existence and the full coefficient classification for every normalized solution.",
+    "revision": "879a231fad78463bb5dd6c772c67631db395e02f",
+    "sha256": "9d23193419ed0808c361694212279f25c1ce54b6ca6d5c7ffc33ef5a57687cf3"
+  },
+  "source_digest": "9d23193419ed0808c361694212279f25c1ce54b6ca6d5c7ffc33ef5a57687cf3",
+  "sources": {
+    "README.md": {
+      "sha256": "9d23193419ed0808c361694212279f25c1ce54b6ca6d5c7ffc33ef5a57687cf3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\ndef hannaA375452IsGF (A : PowerSeries ℚ) : Prop :=\n  constantCoeff A = 0 ∧\n    ∀ n : ℕ, 1 ≤ n →\n      coeff n (X * derivative (R := ℚ) A * (1 - C (n : ℚ) * A)⁻¹) = (n : ℚ) ^ n\n\ndef wishpool_target_prop : Prop :=\n  (∃ A, hannaA375452IsGF A) ∧\n    ∀ A, hannaA375452IsGF A → ∀ n : ℕ, 1 < n → ∃ m : ℤ, coeff n A = m ∧\n      (Odd m ↔ ∃ k : ℕ, 1 < k ∧ (n = 2 ^ k - 2 ∨ n = 2 ^ k - 1))\n",
+    "state": "preparing",
+    "target_digest": "1720a38aa2a5dd2091346cc613f32407eadcdf9f33ca387c32ea8f01cc9eb7ad"
+  },
+  "target_id": "proposition"
+}

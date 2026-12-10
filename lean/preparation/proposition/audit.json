@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree zero is fixed explicitly. The equation begins in degree one, and the parity assertion starts in degree two.",
+      "clause": "series-and-coefficient",
+      "conclusion": "This clause fixes the domain, zero constant term, and the degree-n coefficient read in the subsequent statements.",
+      "definitions": "PowerSeries ℚ is the rational formal-series ring. The notation a(n) is interpreted as the ordinary coefficient coeff n A.",
+      "dependencies": "PowerSeries, constantCoeff and coeff are Mathlib operations. The definition does not assume integral coefficients.",
+      "hypotheses": "The normalization A(0)=0 is the conjunct constantCoeff A = 0, in addition to the defining diagonal equations.",
+      "nonvacuity": "The separate existence conjunct requires an inhabitant of the full defining predicate, beyond inhabitation of the ambient series ring.",
+      "quantifiers": "The predicate takes an arbitrary series as its argument. The target later quantifies over every series satisfying it and separately asserts existence.",
+      "scope_and_credit": "A375452 EXAMPLE starts with x and has no constant term. OFFSET starts at one, and the rational base ring makes the ordinary formal interpretation explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the equation requires a(1)=1 because the inverse has constant term one. The separate normalization handles degree zero.",
+      "clause": "diagonal-equation",
+      "conclusion": "The coefficient of X times the derivative times the formal inverse is n to the power n in ℚ, for each diagonal entry.",
+      "definitions": "X is the series variable, derivative is formal, C embeds the rational scalar n, and coeff n selects degree n.",
+      "dependencies": "The exact quotient uses the formal inverse over ℚ. The right-hand side casts n to ℚ as the base and uses the natural index as exponent.",
+      "hypotheses": "The series has zero constant coefficient and the degree is at least one. The zero-constant-term normalization ensures that the denominator is a unit.",
+      "nonvacuity": "The source table begins with diagonal values 1, 4, and 27. The existence conjunct requires a series satisfying every positive-index equality.",
+      "quantifiers": "For every qualified series and each natural n≥1, the coefficient degree and the scalar in the denominator are one and the same n.",
+      "scope_and_credit": "The A375452 entry title and EXAMPLE give n^n. The distinct A375449 equation instead uses n to the power n+1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inverse is defined already at n=1. If n=0 the denominator is the series one, although no diagonal equality is required there.",
+      "clause": "formal-unit-division",
+      "conclusion": "The denominator has constant coefficient one and is invertible. The resulting product is the expression inside the Lean coefficient operator.",
+      "definitions": "The expression C (n : ℚ) is the constant series at n. Inversion and multiplication implement the quotient within the formal-series ring.",
+      "dependencies": "The correspondence uses the constant coefficient of multiplication and Mathlib’s inverse in the rational formal-series ring.",
+      "hypotheses": "The constant coefficient of C(n) times A vanishes because the constant coefficient of A is zero.",
+      "nonvacuity": "Every normalized A produces a denominator with an invertible constant term. Neither real convergence nor a choice of a numerical x is required.",
+      "quantifiers": "For each n in the defining equation, the unit calculation applies to the denominator formed using that same n and A.",
+      "scope_and_credit": "This clause explicates the quotient in the entry title and EXAMPLE. It introduces no extra condition on Hanna’s generating equation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness must have zero constant coefficient and satisfy the defining equation already at n=1. Classification only starts at n=2.",
+      "clause": "existence",
+      "conclusion": "The first conjunct asserts a normalized solution of that exact generating equation, preventing the universal assertion from resting on an empty domain.",
+      "definitions": "The existence witness is a PowerSeries ℚ because of the type of hannaA375452IsGF, which supplies its precise normalization and equation.",
+      "dependencies": "The existence conjunct uses the same Mathlib series operations and defining predicate as the subsequent universal classification.",
+      "hypotheses": "The existence obligation is unconditional. The witness itself must obey the zero constant coefficient and all positive-index equations.",
+      "nonvacuity": "For n≥1 the degree-n equation depends on a(n) through the nonzero factor n, plus terms determined by degrees smaller than n.",
+      "quantifiers": "There must be one rational formal series A satisfying the normalized defining predicate at all positive indices simultaneously.",
+      "scope_and_credit": "The frozen existence obligation makes explicit the series presupposed by Hanna’s normalized expansion. The COMMENTS wording itself asks about parity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The integrality conjunct is required from n=2 onward. The n=1 equation separately forces a(1)=1, and normalization fixes degree zero.",
+      "clause": "integral-coefficients",
+      "conclusion": "The rational coefficient is the image of an integer. The obligation applies whether or not that integer is odd.",
+      "definitions": "The equality coeff n A = m takes place in ℚ using the integer cast. Odd is then applied to this very same integer witness.",
+      "dependencies": "The canonical cast ℤ → ℚ is injective, so an integer representative of a given rational coefficient cannot give conflicting parities.",
+      "hypotheses": "The premises are satisfaction of hannaA375452IsGF and the strict bound 1 < n. Integrality is not assumed of the series.",
+      "nonvacuity": "Existence provides at least one normalized series. The coefficient clause requires a witness at even indices as well as odd ones.",
+      "quantifiers": "For each normalized solution and every natural n greater than one, Lean requires an integer witness m for the selected coefficient.",
+      "scope_and_credit": "Hanna’s integer sequence and use of oddness justify making the coefficient’s integer interpretation explicit in the rational-series formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least k is two, giving indices two and three. Under this bound neither natural subtraction truncates, so the expressions agree with those over integers.",
+      "clause": "parity-classification",
+      "conclusion": "Oddness implies membership in one of the two families, and either equality for an eligible k implies oddness. Lean states both implications by ↔.",
+      "definitions": "Odd m is ordinary integer oddness. The two differences use natural-number arithmetic and both equations use the same exponent witness k.",
+      "dependencies": "The integer witness connects Odd to coeff n A, and the existence conjunct supplies a normalized solution to classify.",
+      "hypotheses": "The series meets the normalization and diagonal equation, n exceeds one, and m represents the coefficient. The strict bound on k is part of the index condition.",
+      "nonvacuity": "The example has a(2)=1 and a(3)=3 in the support, and a(4)=18 outside it. The target imposes the criterion for every n>1.",
+      "quantifiers": "For every qualified A and natural n>1, the right side uses one existential natural k>1 in a disjunction of two equalities.",
+      "scope_and_credit": "The first A375452 COMMENTS paragraph is Hanna’s original oddness biconditional. The pinned TrureTuring result receives separate credit for the subsequent formal proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2c742593ffffbe2c226333b9b25de234ee35b45aeb60e65c928b94772fe2a9d2",
+  "repository": "lean4human/L4H-20261210-103410-A907-HannaA375452DiagonalDerivativeParity",
+  "reviewer_operation": "site-review-BA0ymQIcYaHSzRTV0cHBWx1sz2-tW-Cp5A9li34CvmQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived OEIS title and EXAMPLE give the normalized A375452 generating equation, OFFSET fixes the initial index, and the first COMMENTS paragraph states the full parity biconditional. The frozen manuscript and Lean cover the series domain and normalization, the diagonal equations for every positive index, the formal inverse, existence, the integer coefficient condition, and both implications of the parity classification. The comparison calculation for G and the A375457 identities concern related material. A375449 is a separate cross-referenced conjecture with a different diagonal equation.",
+  "source_digest": "9d23193419ed0808c361694212279f25c1ce54b6ca6d5c7ffc33ef5a57687cf3",
+  "target_id": "proposition"
+}
