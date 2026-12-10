@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-103410-A907-HannaA375452DiagonalDerivativeParity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)\\in\\mathbb{Q}[[x]]$ be a formal power series with $A(0)=0$, and write $a(n)=[x^n]A(x)$. Its defining equation is\n$$\n[x^n]\\frac{xA'(x)}{1-nA(x)}=n^n\n\\qquad\\text{for every integer }n\\ge 1.\n$$\nProve or disprove the following conjecture. A series satisfying this equation exists. For every such series and every integer $n>1$, the coefficient $a(n)$ is an integer. The coefficient is odd if and only if\n$$\nn=2^k-2\\quad\\text{or}\\quad n=2^k-1\n\\qquad\\text{for some integer }k>1.\n$$",
+          "title": "Hanna’s diagonal derivative parity conjecture (OEIS A375452)",
+          "value": "The conjecture gives an exact parity classification for an integer sequence defined by a diagonal coefficient condition. The proposed odd indices are the Mersenne numbers $2^k-1$ and their immediate predecessors, starting at $k=2$."
+        },
+        "zh": {
+          "statement": "设 $A(x)\\in\\mathbb{Q}[[x]]$ 是满足 $A(0)=0$ 的形式幂级数，记 $a(n)=[x^n]A(x)$。它的定义方程为\n$$\n[x^n]\\frac{xA'(x)}{1-nA(x)}=n^n\n\\qquad\\text{对每个整数 }n\\ge 1.\n$$\n证明或否证如下命题。满足此方程的级数存在，且对每个这样的级数及每个整数 $n>1$，系数 $a(n)$ 是整数，并且 $a(n)$ 为奇数当且仅当存在整数 $k>1$ 使得\n$$\nn=2^k-2\\quad\\text{或}\\quad n=2^k-1.\n$$",
+          "title": "Hanna 的对角导数奇偶性猜想（OEIS A375452）",
+          "value": "猜想刻画由对角系数条件定义的整数数列的奇偶性。猜想中的奇数项下标是从 $k=2$ 起的梅森数 $2^k-1$ 及其前一整数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A375452, first COMMENTS paragraph, beginning “Conjecture: for n > 1”. The entry title states the generating equation, and OFFSET and EXAMPLE specify its normalization.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna stated the generating equation and parity conjecture in OEIS A375452. The pinned TrureTuring theorem proves existence and the full coefficient classification for every normalized solution.",
+        "revision": "879a231fad78463bb5dd6c772c67631db395e02f",
+        "sha256": "9d23193419ed0808c361694212279f25c1ce54b6ca6d5c7ffc33ef5a57687cf3"
+      },
+      "state": "preparing",
+      "target_digest": "1720a38aa2a5dd2091346cc613f32407eadcdf9f33ca387c32ea8f01cc9eb7ad"
+    }
+  }
 }
